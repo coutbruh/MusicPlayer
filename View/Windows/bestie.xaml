@@ -1,0 +1,107 @@
+﻿<Window x:Class="Proect_Numbero_1.bestie"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Proect_Numbero_1"
+        mc:Ignorable="d"
+        Title="bestie" Height="450" Width="600" Background="Black"    WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#2d2d2d" Padding="20" BorderBrush="#404040" BorderThickness="0,0,0,1">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" >
+                <TextBlock Text="♥" FontSize="24" Foreground="#ff6b6b" Margin="0,0,10,0"/>
+                <TextBlock Text="МОИ ЛЮБИМЫЕ ТРЕКИ" FontSize="20" FontWeight="Bold" Foreground="White"/>
+            </StackPanel>
+        </Border>
+        <ListView x:Name="FavoriteListView" Grid.Row="1" Background="Transparent" BorderThickness="0"
+                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                  ItemContainerStyle="{StaticResource ListViewItemStyle}"
+         >
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Border Background="#2d2d2d" Margin="5" CornerRadius="8" BorderBrush="#404040" BorderThickness="1">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="40"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="150"/>
+                                <ColumnDefinition Width="100"/>
+                                <ColumnDefinition Width="40"/>
+                            </Grid.ColumnDefinitions>
+                            <!--Track Number-->
+                            <TextBlock Grid.Column="0" Text="{Binding Number}" Foreground="#888" 
+                                      VerticalAlignment="Center" HorizontalAlignment="Center" 
+                                      FontSize="14" FontWeight="Medium"/>
+                            <!--Info about-->
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0">
+                                <TextBlock Text="{Binding Title}" Foreground="White" FontSize="14" 
+                                               FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Text="{Binding Artist}" Foreground="#aaa" FontSize="12" 
+                                               TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+                            <!-- albom -->
+                            <TextBlock Grid.Column="2" Text="{Binding Album}" Foreground="#888" 
+                       VerticalAlignment="Center" FontSize="12" TextTrimming="CharacterEllipsis"/>
+
+                            <!--dlit -->
+                            <TextBlock Grid.Column="3" Text="{Binding Duration}" Foreground="#888" 
+                       VerticalAlignment="Center" HorizontalAlignment="Right" FontSize="12"/>
+
+                            <!-- bt delete from bestie -->
+                            <Button Grid.Column="4" Content="♡" FontSize="16" Foreground="#ff6b6b" 
+                                Background="Transparent" BorderThickness="0" Cursor="Hand"
+                                ToolTip="Удалить из избранного"
+                                Click="RemoveFromFavorites_Click"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView> 
+        <Border Grid.Row="2" Background="#2d2d2d" Padding="15" BorderBrush="#404040" BorderThickness="1,0,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Статистика -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Всего треков: " Foreground="#aaa" FontSize="12"/>
+                    <TextBlock x:Name="TotalTracksText" Text="0" Foreground="White" FontSize="12" FontWeight="SemiBold" Margin="5,0,20,0"/>
+
+                    <TextBlock Text="Общее время: " Foreground="#aaa" FontSize="12"/>
+                    <TextBlock x:Name="TotalDurationText" Text="0:00" Foreground="White" FontSize="12" FontWeight="SemiBold" Margin="5,0,0,0"/>
+                </StackPanel>
+
+                <!-- Кнопки управления -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="Воспроизвести все" Background="#ff6b6b" Foreground="White" 
+                         Padding="15,8" BorderThickness="0"  FontWeight="SemiBold"
+                         Cursor="Hand" Click="PlayAll_Click"/>
+
+                    <Button Content="Очистить всё" Background="#404040" Foreground="White" 
+                         Padding="15,8" BorderThickness="0"  FontWeight="SemiBold"
+                         Cursor="Hand" Margin="10,0,0,0" Click="ClearAll_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Сообщение при пустом плейлисте -->
+        <Border Grid.Row="1" x:Name="EmptyPlaylistMessage" Background="Transparent" 
+              Visibility="Collapsed" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                <TextBlock Text="♡" FontSize="48" Foreground="#404040" HorizontalAlignment="Center"/>
+                <TextBlock Text="Плейлист пуст" FontSize="18" Foreground="#666" FontWeight="SemiBold" 
+                        Margin="0,10,0,0" HorizontalAlignment="Center"/>
+                <TextBlock Text="Добавьте треки в избранное, чтобы они появились здесь" 
+                        FontSize="12" Foreground="#555" HorizontalAlignment="Center" TextAlignment="Center"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

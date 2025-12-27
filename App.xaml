@@ -1,0 +1,17 @@
+﻿<Application x:Class="Proect_Numbero_1.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Proect_Numbero_1"
+             StartupUri="View/Windows/Enter_window.xaml">
+    <!--ResetPass.xaml-->
+    <Application.Resources>
+        
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- Путь к вашему файлу -->
+                <ResourceDictionary Source="Styles/Style_dictionary_1.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+        
+    </Application.Resources>
+</Application>

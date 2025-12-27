@@ -1,0 +1,247 @@
+﻿<UserControl x:Class="Proect_Numbero_1.UserPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Proect_Numbero_1"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="800">
+
+    <Grid Background="Black">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="20">
+
+                <Border Background="#2d2d2d" CornerRadius="12" Padding="25" Margin="0,0,0,30">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- User Avatar -->
+                        <Border Grid.Column="0" Width="100" Height="100" CornerRadius="50" 
+                                Background="#404040" Margin="0,0,20,0">
+                            <Image Source="/Source/Images/1.jpg" Stretch="Uniform"/>
+                        </Border>
+
+                        <!-- User Info -->
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock x:Name="UserNameText" Text="Username" FontSize="24" FontWeight="Bold" 
+                                      Foreground="White" Margin="0,0,0,5"/>
+                            <TextBlock Text="Premium User" FontSize="14" Foreground="#ff6b6b" 
+                                      FontWeight="SemiBold" Margin="0,0,0,10"/>
+                            <TextBlock Text="Добро пожаловать в ваш профиль" FontSize="14" 
+                                      Foreground="#aaa" TextWrapping="Wrap"/>
+                        </StackPanel>
+
+                        <!-- Search Section -->
+                        <!--<StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBox x:Name="textsearchHP3" 
+                                    Style="{StaticResource RoundedTextBox}"
+                                    Background="#1a1a1a" 
+                                    Foreground="White" 
+                                    FontSize="14"
+                                    Padding="15"
+                                    Width="200"
+                                    Height="40"
+                                    Text="Search..." 
+                                    MouseDoubleClick="textsearchHP3_MouseDoubleClick" TextChanged="textsearchHP3_TextChanged"/>
+
+                            <Border Background="#ff6b6b" CornerRadius="8" 
+                                   Width="40" Height="40" Margin="10,0,0,0">
+                                <TextBlock Text="🔍" Foreground="White" FontSize="16" 
+                                          HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </StackPanel>-->
+                    </Grid>
+                </Border>
+
+                <TextBlock Text="Быстрые действия" FontSize="20" FontWeight="Bold" 
+                          Foreground="White" Margin="0,0,0,15"/>
+
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,30" HorizontalAlignment="Center">
+                    <!-- Stats Card -->
+                    <Border Background="#2d2d2d" CornerRadius="10" Width="150" Height="120" Margin="0,0,15,0">
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <TextBlock x:Name="tracks_countTextBlock"  FontSize="28" FontWeight="Bold" 
+                                      Foreground="#ff6b6b" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Треков" FontSize="12" Foreground="#aaa" 
+                                      HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Playlists Card -->
+                    <Border Background="#2d2d2d" CornerRadius="10" Width="150" Height="120" Margin="0,0,15,0">
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <TextBlock Text="15" FontSize="28" FontWeight="Bold" x:Name="users_onSite" 
+                                      Foreground="#ff6b6b" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Зарегестрированных" FontSize="12" Foreground="#aaa" 
+                                      HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Favorites Card -->
+                    <Border Background="#2d2d2d" CornerRadius="10" Width="150" Height="120" Margin="0,0,15,0">
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <TextBlock Text="42" FontSize="28" FontWeight="Bold" x:Name="favor_TB" 
+                                      Foreground="#ff6b6b" HorizontalAlignment="Center"/>
+                            <TextBlock Text="В избранном" FontSize="12" Foreground="#aaa" 
+                                      HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Time Card -->
+                    <!--<Border Background="#2d2d2d" CornerRadius="10" Width="150" Height="120">
+                        --><!--<StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <TextBlock Text="64h" FontSize="28" FontWeight="Bold" 
+                                      Foreground="#ff6b6b" HorizontalAlignment="Center"/>-->
+                            <!--<TextBlock Text="Слушания" FontSize="12" Foreground="#aaa" 
+                                      HorizontalAlignment="Center" Margin="0,5,0,0"/>-->
+                        <!--</StackPanel>--><!--
+                    </Border>-->
+                </StackPanel>
+
+                <!-- Account Management -->
+                <Border Background="#1a1a1a" CornerRadius="12" Padding="25">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Profile Settings -->
+                        <StackPanel Grid.Column="0" Margin="0,0,15,0">
+                            <TextBlock Text="Настройки профиля" FontSize="18" FontWeight="Bold" 
+                                      Foreground="White" Margin="0,0,0,20"/>
+
+                            <!-- Rename Button -->
+                            <Border Background="#2d2d2d" CornerRadius="8" Margin="0,0,0,10">
+                                <Button x:Name="bt_Rename" Background="Transparent" BorderThickness="0" 
+                                       Padding="20,15" Click="bt_Rename_Click" Cursor="Hand">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="✏️" FontSize="16" Margin="0,0,10,0"/>
+                                        <TextBlock Text="Сменить имя" Foreground="White" 
+                                                  FontSize="14" FontWeight="SemiBold"/>
+                                    </StackPanel>
+                                </Button>
+                            </Border>
+
+                            <!-- Reset Password -->
+                            <Border Background="#2d2d2d" CornerRadius="8" Margin="0,0,0,10">
+                                <Button x:Name="bt_resetpass" Background="Transparent" BorderThickness="0" 
+                                       Padding="20,15" Click="bt_resetpass_Click" Cursor="Hand">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="🔒" FontSize="16" Margin="0,0,10,0"/>
+                                        <TextBlock Text="Сменить пароль" Foreground="White" 
+                                                  FontSize="14" FontWeight="SemiBold"/>
+                                    </StackPanel>
+                                </Button>
+                            </Border>
+
+                            <!-- Theme Toggle -->
+                            <Border Background="#2d2d2d" CornerRadius="8">
+                                <Button x:Name="bt_whiteblack" Background="Transparent" BorderThickness="0" 
+                                       Padding="20,15" Click="bt_whiteblack_Click" Cursor="Hand">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="🎨" FontSize="16" Margin="0,0,10,0"/>
+                                        <TextBlock Text="Сменить тему(в бетте)" Foreground="White" 
+                                                  FontSize="14" FontWeight="SemiBold"/>
+                                    </StackPanel>
+                                </Button>
+                            </Border>
+                        </StackPanel>
+
+                        <!-- Account Actions -->
+                        <StackPanel Grid.Column="1" Margin="15,0,0,0">
+                            <TextBlock Text="Действия с аккаунтом" FontSize="18" FontWeight="Bold" 
+                                      Foreground="White" Margin="0,0,0,20"/>
+
+                            <!-- Export Data -->
+                            <Border Background="#2d2d2d" CornerRadius="8" Margin="0,0,0,10">
+                                <Button Background="Transparent" BorderThickness="0" 
+                                       Padding="20,15" Cursor="Hand">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="📤" FontSize="16" Margin="0,0,10,0"/>
+                                        <TextBlock Text="Экспорт данных (в бетте)" Foreground="White" 
+                                                  FontSize="14" FontWeight="SemiBold"/>
+                                    </StackPanel>
+                                </Button>
+                            </Border>
+
+                            <!-- Logout Button -->
+                            <Border Background="#ff4444" CornerRadius="8" Margin="0,20,0,0">
+                                <Button x:Name="bt_logout" Background="Transparent" BorderThickness="0" 
+                                       Padding="20,15" Click="bt_logout_Click" Cursor="Hand">
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                        <TextBlock Text="🚪" FontSize="16" Margin="0,0,10,0"/>
+                                        <TextBlock Text="Выйти из аккаунта" Foreground="White" 
+                                                  FontSize="14" FontWeight="SemiBold"/>
+                                    </StackPanel>
+                                </Button>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Recent Activity -->
+                <Border Background="#1a1a1a" CornerRadius="12" Padding="25" Margin="0,30,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Недавняя активность" FontSize="18" FontWeight="Bold" 
+                                  Foreground="White" Margin="0,0,0,15"/>
+
+                        <!-- Recent Activity Items -->
+                        <StackPanel>
+                            <Border Background="#2d2d2d" CornerRadius="8" Padding="15" Margin="0,0,0,10">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="🎵" FontSize="16" Margin="0,0,15,0"/>
+                                    <TextBlock Text="Вы слушали: Imagine Dragons - Believer" 
+                                              Foreground="White" FontSize="14" FontWeight="SemiBold"/>
+                                    <TextBlock Text="2 часа назад" Foreground="#aaa" FontSize="12" 
+                                              Margin="15,0,0,0" HorizontalAlignment="Right"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Background="#2d2d2d" CornerRadius="8" Padding="15" Margin="0,0,0,10">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="♥" FontSize="16" Margin="0,0,15,0" Foreground="#ff6b6b"/>
+                                    <TextBlock Text="Добавлено в избранное: 3 трека" 
+                                              Foreground="White" FontSize="14" FontWeight="SemiBold"/>
+                                    <TextBlock Text="5 часов назад" Foreground="#aaa" FontSize="12" 
+                                              Margin="15,0,0,0" HorizontalAlignment="Right"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Background="#2d2d2d" CornerRadius="8" Padding="15">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="📖" FontSize="16" Margin="0,0,15,0"/>
+                                    <TextBlock Text="Создан новый плейлист: 'Летние хиты'" 
+                                              Foreground="White" FontSize="14" FontWeight="SemiBold"/>
+                                    <TextBlock Text="вчера" Foreground="#aaa" FontSize="12" 
+                                              Margin="15,0,0,0" HorizontalAlignment="Right"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Popup for Logout Confirmation -->
+        <Popup x:Name="MyPopup"
+               StaysOpen="False"
+               Placement="Center"
+               IsOpen="False">
+            <Border Background="#2d2d2d"
+                    BorderBrush="#404040"
+                    BorderThickness="1"
+                    CornerRadius="12"
+                    Padding="20">
+                <local:SureLogOut x:Name="SureLogOutControl"
+                          Width="400"
+                          Height="200"
+                          RequestClose="SureLogOutControl_RequestClose" />
+            </Border>
+        </Popup>
+    </Grid>
+</UserControl>

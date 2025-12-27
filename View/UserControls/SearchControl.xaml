@@ -1,0 +1,101 @@
+﻿<UserControl x:Class="Proect_Numbero_1.SearchControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Proect_Numbero_1"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="800">
+
+    <Grid Background="#0F0F0F">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Панель поиска -->
+        <Border Grid.Row="0" 
+                Background="#1A1A1A" 
+                Padding="20,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Иконка поиска -->
+                <TextBlock Grid.Column="0" 
+                           Text="🔍" 
+                           Foreground="#666" 
+                           FontSize="20"
+                           VerticalAlignment="Center"
+                           Margin="0,0,10,0"/>
+
+                <!-- Поле поиска -->
+                <TextBox x:Name="searchTextBox"
+                         Grid.Column="1"
+                         Background="#2A2A2A"
+                         Foreground="White"
+                         BorderBrush="#444"
+                         BorderThickness="1"
+                         Padding="10"
+                         FontSize="16"
+                         VerticalAlignment="Center"
+                         Height="40"
+                         Text="Search music..."
+                         GotFocus="SearchTextBox_GotFocus"
+                         LostFocus="SearchTextBox_LostFocus"
+                         TextChanged="SearchTextBox_TextChanged"
+                         KeyDown="SearchTextBox_KeyDown"/>
+            </Grid>
+        </Border>
+
+        <!-- Область результатов -->
+        <Grid Grid.Row="1" Margin="20">
+
+            <!-- Приветственное сообщение -->
+            <StackPanel x:Name="welcomePanel"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center">
+                <TextBlock Text="🔍"
+                           FontSize="40"
+                           Foreground="#333"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,10"/>
+                <TextBlock Text="Search for tracks"
+                           Foreground="#888"
+                           FontSize="18"
+                           HorizontalAlignment="Center"/>
+                <TextBlock Text="Type to find music in your library"
+                           Foreground="#666"
+                           FontSize="14"
+                           HorizontalAlignment="Center"
+                           Margin="0,5,0,0"/>
+            </StackPanel>
+
+            <!-- Нет результатов -->
+            <StackPanel x:Name="noResultsPanel"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Visibility="Collapsed">
+                <TextBlock Text="🎵"
+                           FontSize="40"
+                           Foreground="#333"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,10"/>
+                <TextBlock x:Name="noResultsText"
+                           Text="No tracks found"
+                           Foreground="#888"
+                           FontSize="18"
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+
+            <!-- Список результатов -->
+            <ScrollViewer x:Name="resultsScrollViewer"
+                          VerticalScrollBarVisibility="Auto"
+                          Visibility="Collapsed">
+                <StackPanel x:Name="resultsPanel"/>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</UserControl>
